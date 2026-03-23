@@ -1,0 +1,4 @@
+freq_band: ["gamma"]
+grp: [1,2]
+chains: [1,2,3,4]
+train_n: [20,25,30,35]
