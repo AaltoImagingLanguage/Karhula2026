@@ -2,7 +2,7 @@
 This repository contains code utilized in Karhula et al. (2026). Machine learning on magnetoencephalography data yields generalizable low-dimensional neural fingerprints that distinguish individuals across task conditions.
 
 ## statistic:
-Scripts are mostly modified from code shared along with Haakana et al. (2024) publication (https://doi.org/10.1111/ejn.16292)
+Scripts are mostly modified from code (https://github.com/AaltoImagingLanguage/Haakana2023) shared along with Haakana et al. (2024) publication (https://doi.org/10.1111/ejn.16292)
 - source_connectivity: Source localization and functional connectivity metric computation from MEG data
 - source_spectra: Source localization and power spectral density computation from MEG data
 - create_trials: Creates non-overlapping four-second trials with 2s real data padding 
@@ -10,7 +10,7 @@ Scripts are mostly modified from code shared along with Haakana et al. (2024) pu
 ## brrr: 
 Scripts for running latent-noise Bayesian Reduced Rank Regression (lnBRRR), computation and visualization of subject identification accuracies, similarity analysis of model weights, and brain-level visualization of model weights
 - brrr/model/lnbrrr-env.yml contains the environment utilized for running the lnBRRR model code
-- brrr/model/model.py, brrr/model/convergence_test.py, brrr/model/utilities/convergence.py, and brrr/model/utilities/io.py are copied from the lnBRRR model code repository ()
+- brrr/model/model.py, brrr/model/convergence_test.py, brrr/model/utilities/convergence.py, and brrr/model/utilities/io.py are from the repository with lnBRRR model implementation code (https://github.com/anttoniojanpera/ln-BRRR)
 
 brrr/run_brrr:
 Three folders (cross_validation_brrr, low_n_brrr, similarity_test_brrr) for different modeling scenarios described in the respective article that contain scripts for running lnBRRR with functional connectivity and power spectral density values. As snakemake was utilized in running the model, running the model script requires four parts that:
@@ -35,4 +35,4 @@ brrr/brrr_results/brrr_brainlevel_visualization:
 - aal_atlas_visualization: Computes average weights within each selected region of interest (ROI), and visualizes the weights according to AAL atlas. Also contains a script for visualizing the AAL atlas ROIs involved
 
 ## utility_files: 
-Files that contain subject IDs used for the data splits and ROI indices for the selection of data from the specific ROIs utilized in the respective publication.
+Files that contain subject IDs used for the data splits and ROI indices for the selection of data from the specific ROIs utilized in the respective publication
