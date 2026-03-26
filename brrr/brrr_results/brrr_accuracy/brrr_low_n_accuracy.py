@@ -11,7 +11,9 @@ from compute_accuracy import compute_accuracy
 """
 Compute and collect lnBRRR accuracies for low N models.
 Compute the random accuracy and empirical p-value for the lnBRRR accuracies wrt the random accuracies. 
-- Note that multiple comparisons correction needs to be separately computed!
+- Note that multiple comparisons correction needs to be computed jointly for p-values from connectivity and spectra,
+  which is not computed in this code.
+    - For Benjamini-Hochberg correction use: scipy.stats.false_discovery_control(pvalue_variable, method='bh')
 """
 
 rng = np.random.default_rng()
@@ -104,7 +106,7 @@ if comp_type == 0:
                                 'Rnd_test_q95_inv': np.quantile(random_acc[:,0], 0.95), 'Test_inv_p': p_invtest}])
 
             df = pd.concat([df, row], ignore_index=True)
-                    
+    
     df.to_csv('../../../../accuracies/plv_gamma_lown_bootstrap.csv', index=False)
 
 elif comp_type == 1:
@@ -183,5 +185,5 @@ elif comp_type == 1:
                                 'Rnd_test_q95_inv': np.quantile(random_acc[:,0], 0.95), 'Test_inv_p': p_invtest}])
 
             df = pd.concat([df, row], ignore_index=True)
-                    
+    
     df.to_csv(f'../../../../accuracies/spectra_lown_bootstrap.csv', index=False)
