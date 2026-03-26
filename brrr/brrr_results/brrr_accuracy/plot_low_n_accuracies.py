@@ -3,6 +3,7 @@ from matplotlib.colors import ListedColormap
 import numpy as np
 import seaborn as sns
 import pandas as pd
+import scipy.stats
 
 plt.style.use('seaborn-v0_8-colorblind')
 sns.color_palette("colorblind")
@@ -42,6 +43,10 @@ for i in range(0, 20):
 sns.relplot(df_joint, x='N', y='Accuracy', hue='Metric', kind='line', estimator='mean', errorbar='se', style='Set', palette=[cmap_colours[5], cmap_colours[6]])
 plt.savefig("../../../../plots/lown_plv_spectra_joint.pdf", format='pdf')
 plt.close()
+
+# Compute multiple comparisons correction and save the DataFrame
+df_joint['Test_inv_p'] = scipy.stats.false_discovery_control(df_joint['Test_inv_p'], method='bh')
+df_joint.to_csv("../../../../accuracies/low_n_accuracies_all_fdr_corr.csv")
 
 # Print mean accuracies and SEM
 for metr in ['PLV', 'Spectra']:
