@@ -122,7 +122,9 @@ for i in range(0,4):        # loop over 4 task conditions
             ogQ2, _ = np.linalg.qr(mat2, mode = 'reduced')
             
             eigenit,_ = np.linalg.eig((Q1.conj().T @ ogQ2).conj().T @ (Q1.conj().T @ ogQ2))
-            print(f"Number of unique eigenvalues of S'S for orthogonal basis: {np.unique(eigenit).shape[0]}/{latent_rank}") # This confirms uniqueness of the Procrustes solution if all eigenvalues are unique
+            # These confirm uniqueness of the Procrustes solution; Eigenvalues need to be non-zero and unique
+            print(f"Number of unique eigenvalues (out of 10) of S'S for orthogonal basis: {np.unique(eigenit).shape[0]}/{latent_rank}") 
+            print(f"Number of non-zero eigenvalues (out of 10) of S'S for orthogonal basis: {np.sum(eigenit != 0)}/{latent_rank}")
             
             R_ortho, _ = scipy.linalg.orthogonal_procrustes(ogQ2, Q1)
             print(f"Determinant of rotation matrix for orthogonal basis: {np.round(np.linalg.det(R_ortho), decimals=0)}")
